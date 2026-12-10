@@ -1,11 +1,43 @@
 // Add your photos here. Set src to a relative path and describe the photo in alt.
+
+
 const galleryPhotos = [
-  { id: "shore", title: "Quiet Shore", src: "", alt: "", placeholder: "shore" },
-  { id: "ridge", title: "Blue Ridge", src: "", alt: "", placeholder: "ridge" },
-  { id: "courtyard", title: "The Courtyard", src: "", alt: "", placeholder: "courtyard" },
-  { id: "horizon", title: "Soft Horizon", src: "", alt: "", placeholder: "horizon" },
-  { id: "dunes", title: "Evening Dunes", src: "", alt: "", placeholder: "dunes" },
-  { id: "window", title: "Window Light", src: "", alt: "", placeholder: "window" },
+  {
+    id: "seal",
+    title: "Seal",
+    src: "images/seal.jpg",
+    alt: "A seal resting on a rock",
+  },
+  {
+    id: "Lion",
+    title: "Lion in shade",
+    src: "images/Lion.jpg",
+    alt: "Lion in the bushes",
+  },
+  {
+    id: "Squirrel",
+    title: "Squirrel on branch",
+    src: "images/Squirrel.jpg",
+    alt: "A sunlit courtyard",
+  },
+  {
+    id: "horse",
+    title: "horse in field",
+    src: "images/horse.jpg",
+    alt: "A horse in the field",
+  },
+  {
+    id: "White wolf",
+    title: "white wolf",
+    src: "images/blanco.jpg",
+    alt: "white wolf",
+  },
+  {
+    id: "clouds",
+    title: "cloudy landscape",
+    src: "images/clouds.jpg",
+    alt: "clouds",
+  },
 ];
 
 const galleryGrid = document.querySelector("[data-gallery]");
@@ -43,4 +75,6 @@ for (const photo of visiblePhotos) {
   galleryGrid.append(card);
 }
 
-document.querySelector("#gallery-note").hidden = visiblePhotos.every((photo) => photo.src);
+document.querySelector("#gallery-note").hidden = visiblePhotos.every(
+  (photo) => photo.src,
+);
