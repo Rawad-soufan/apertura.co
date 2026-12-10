@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B3142">
+  <title>Print shop · Apertura.co</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="gallery.js" defer></script>
+  <script src="orders.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Apertura<span>.co</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact us</a>
+        <a href="products.html" aria-current="page">Products</a>
+        <a class="nav-account" href="login.html">Log in</a>
+        <a class="nav-account" href="signup.html">Sign up</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap section">
+      <h1>Print shop</h1>
+      <p class="intro">Select a photo to choose its print size and paper.</p>
+      <div class="shop">
+        <div>
+          <div class="gallery" data-gallery="shop"></div>
+          <p class="notice" id="gallery-note">Placeholder artwork. Gallery photos will be added here.</p>
+          <noscript><p>Enable JavaScript to configure a print.</p></noscript>
+        </div>
+        <aside class="panel order-panel" id="order-panel" aria-labelledby="print-title" hidden>
+          <p class="kicker" id="order-step">Step 1 of 2</p>
+          <h2 id="print-title" tabindex="-1">Configure print</h2>
+          <p id="selected-photo"></p>
+          <form id="print-form" class="form">
+            <label for="size">Print size</label>
+            <select id="size" name="size">
+              <option value="a3">A3 (297 × 420 mm) · $40</option>
+              <option value="a2">A2 (420 × 594 mm) · $75</option>
+            </select>
+            <label for="paper">Paper type</label>
+            <select id="paper" name="paper">
+              <option value="glossy">Glossy · $5</option>
+              <option value="matte">Matte · $10</option>
+            </select>
+            <p class="subtotal">Print subtotal <output id="print-subtotal"></output></p>
+            <button class="button" type="submit">Next</button>
+          </form>
+          <form id="payment-form" class="form" hidden>
+            <fieldset>
+              <legend>Payment method</legend>
+              <label class="choice"><input type="radio" name="payment" value="pickup" checked> Pay in store at pickup</label>
+              <label class="choice"><input type="radio" name="payment" value="delivery"> Cash on delivery</label>
+            </fieldset>
+            <div class="form delivery-fields" id="delivery-fields" hidden>
+              <label for="region">Governorate (Lebanon only)</label>
+              <select id="region" name="region" disabled>
+                <option value="">Select a governorate</option>
+                <option value="beirut">Beirut</option>
+                <option value="mount-lebanon">Mount Lebanon</option>
+                <option value="keserwan-jbeil">Keserwan-Jbeil</option>
+                <option value="north">North Lebanon</option>
+                <option value="akkar">Akkar</option>
+                <option value="beqaa">Beqaa</option>
+                <option value="baalbek-hermel">Baalbek-Hermel</option>
+                <option value="south">South Lebanon</option>
+                <option value="nabatieh">Nabatieh</option>
+              </select>
+              <label for="address">Approximate location</label>
+              <input id="address" name="address" placeholder="Town or neighborhood" maxlength="100" disabled>
+              <p class="notice">Sample rates are based on the governorate. Address lookup will be added later.</p>
+            </div>
+            <dl class="totals" aria-live="polite">
+              <div><dt>Print subtotal</dt><dd id="payment-subtotal"></dd></div>
+              <div><dt>Delivery</dt><dd id="delivery-fee"></dd></div>
+              <div><dt>Estimated total</dt><dd id="order-total"></dd></div>
+            </dl>
+            <p class="notice">Demo checkout. Orders are saved in this browser.</p>
+            <div class="actions">
+              <button type="button" class="button button-outline" id="back-button">Back</button>
+              <button type="submit" class="button">Place demo order</button>
+            </div>
+          </form>
+          <p class="status" id="order-status" role="status"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html">Apertura<span>.co</span></a>
+      <p>Photography prints · Lebanon</p>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </footer>
+</body>
+</html>
